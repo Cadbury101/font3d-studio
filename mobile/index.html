@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Font3D Studio</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; background: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+    #app { display: flex; flex-direction: column; height: 100%; }
+    #viewport { position: relative; flex: 1 1 52%; min-height: 240px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); }
+    #badge { position: absolute; top: 12px; left: 12px; background: rgba(15,23,42,0.8); padding: 6px 10px; border-radius: 999px; font-size: 12px; border: 1px solid #334155; pointer-events: none; }
+    #controls { flex: 0 0 48%; overflow-y: auto; background: #18181b; border-top: 1px solid #334155; padding: 14px 16px 28px; display: grid; gap: 10px; }
+    @media (min-width: 860px) {
+      #app { flex-direction: row-reverse; }
+      #controls { flex: 0 0 340px; height: 100%; border-top: none; border-right: 1px solid #334155; }
+      #viewport { height: 100%; }
+    }
+    label { font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; margin-bottom: 4px; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #3f3f46; background: #27272a; color: #fff; font-size: 15px; }
+    input[type="range"] { width: 100%; accent-color: #3b82f6; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    button { border: 0; border-radius: 10px; padding: 11px 12px; font-size: 14px; font-weight: 600; cursor: pointer; background: #27272a; color: #f8fafc; border: 1px solid #3f3f46; }
+    button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    button.accent { background: #e11d48; border-color: #e11d48; color: #fff; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #e2e8f0; }
+    #fontFile { display: none; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport"><div id="badge">Loading 3D engine...</div></div>
+    <div id="controls">
+      <div>
+        <label>Text</label>
+        <input id="textInput" type="text" value="BRICK" maxlength="20" />
+      </div>
+      <div>
+        <label>Style</label>
+        <select id="styleSelect">
+          <option value="brick">Interlocking Brick (Studded)</option>
+          <option value="keychain">Keychain / Multi-Color Plate</option>
+          <option value="neon">Neon LED Sign Channel</option>
+          <option value="standard">Standard 3D Extrude</option>
+        </select>
+      </div>
+      <div>
+        <label>Font</label>
+        <div class="row">
+          <select id="fontSelect"></select>
+          <button id="uploadBtn" type="button" style="flex:0 0 auto;">+ .TTF/.OTF</button>
+        </div>
+        <input id="fontFile" type="file" accept=".ttf,.otf,.woff" />
+      </div>
+      <div>
+        <label><span>Letter Height</span><span id="heightVal">32 mm</span></label>
+        <input id="heightSlider" type="range" min="16" max="72" step="1" value="32" />
+      </div>
+      <div>
+        <label><span>Depth / Thickness</span><span id="depthVal">9.6 mm</span></label>
+        <input id="depthSlider" type="range" min="2" max="24" step="0.4" value="9.6" />
+      </div>
+      <div>
+        <label><span>Letter Spacing</span><span id="spacingVal">1.5 mm</span></label>
+        <input id="spacingSlider" type="range" min="-2" max="10" step="0.5" value="1.5" />
+      </div>
+      <div>
+        <label><span>Brick Stud Clearance</span><span id="tolVal">0.05 mm</span></label>
+        <input id="tolSlider" type="range" min="0" max="0.30" step="0.01" value="0.05" />
+      </div>
+      <label class="check"><input id="keyringCheck" type="checkbox" checked /> Add Keyring Loop (Keychain style)</label>
+      <div class="row">
+        <button id="exportStl" class="accent" type="button">Download .STL</button>
+        <button id="export3mf" class="primary" type="button">Download .3MF</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#0f172a"/>
+  <rect x="96" y="160" width="320" height="220" rx="28" fill="#e11d48"/>
+  <ellipse cx="184" cy="145" rx="46" ry="24" fill="#fb7185"/>
+  <ellipse cx="328" cy="145" rx="46" ry="24" fill="#fb7185"/>
+  <text x="256" y="305" font-family="sans-serif" font-weight="900" font-size="130" text-anchor="middle" fill="#ffffff">3D</text>
+</svg>
